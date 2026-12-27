@@ -1,0 +1,70 @@
+<p align="center"><img src="docs/icon.svg" width="112" alt="Food Log Lite simgesi"></p>
+<h1 align="center">Food Log Lite</h1>
+<p align="center">Android için küçük, reklamsız bir kalori takip uygulaması.</p>
+<p align="center"><a href="https://github.com/Kriokss/food-log-lite/releases/latest"><b>APK'yı indir</b></a></p>
+
+<p align="center">
+  <img src="docs/day.png" width="24%" alt="Gün: kalan kalori, besin değerleri ve öğünler">
+  <img src="docs/estimate.png" width="24%" alt="Yiyecekleri tek tek listeleyen yapay zekâ tahmini">
+  <img src="docs/add.png" width="24%" alt="Yiyecek ekleme">
+  <img src="docs/progress.png" width="24%" alt="7 günlük ilerleme">
+</p>
+<p align="center"><sub>Ekran görüntülerinde örnek veriler var.</sub></p>
+
+## Food Log'dan farkı
+
+Bu, [Food Log](https://github.com/Kriokss/food-log) uygulamasının eski telefonlar için hazırlanmış Lite sürümüdür.
+
+| Özellik | Food Log | Food Log Lite |
+| --- | --- | --- |
+| Android | 13 ve üstü | 9, 10, 11 ve 12 |
+| 32 bit telefonlar | Yok | Var |
+| Health Connect | Var | Yok, adımlar Google Play Hizmetleri'nden ve telefonun sensöründen okunur |
+| Dil seçimi | Android'in uygulama dili ayarıyla | Uygulamanın kendi ayarıyla |
+| Fotoğraf seçme | Android'in fotoğraf seçicisi | Eski telefonlarda dosya seçici |
+| APK boyutu | 5,2 MB | 6,8 MB (32 bit desteği yüzünden) |
+
+Tasarım, hesaplamalar ve yapay zekâ tahmini aynıdır.
+
+## Neler yapıyor
+
+- Yiyeceği elle yaz ya da fotoğrafını çek veya galeriden seç: Gemini fotoğraftaki her yiyeceği kalorisi ve besin değerleriyle listeler.
+- Günlük hedefini ve kalori açığını boyuna, kilona, yaşına ve hareketine göre hesaplar.
+- Adımlarını sayar ve yaktığın kaloriye ekler. Arka planda saymak için telefonda güncel Google Play Hizmetleri gerekir.
+- 7 ve 30 günlük ilerlemeyi ve kilo grafiğini gösterir, kayıtları CSV olarak dışa aktarır.
+- Türkçe ve İngilizce kullanılabilir.
+
+Günlük, telefondaki bir veritabanında kalır. Fotoğraflar ve yiyecek adları yalnızca tahmin istediğinde Gemini API'ye gider. Sayılar tahmindir, tıbbi tavsiye değildir.
+
+## Kurulum
+
+1. [Sürümler](https://github.com/Kriokss/food-log-lite/releases/latest) sayfasından `foodlog-lite.apk` dosyasını indir ve telefonda aç.
+2. Android sorarsa bu kaynaktan yüklemeye izin ver.
+3. Fotoğraf tahmini için Ayarlar'a kendi Gemini API anahtarını gir. Uygulamanın içinde anahtar yoktur.
+
+Food Log ile aynı uygulama sayılır, ikisi aynı telefona birlikte kurulmaz. Telefonun sonradan Android 13 olursa Food Log'u bunun üstüne kur.
+
+## Kullanılanlar
+
+| Bölüm | Kullanılan |
+| --- | --- |
+| Hesaplamalar, kayıt, yapay zekâ istekleri (`core/`) | [Rust](https://www.rust-lang.org) 2024 |
+| Ekranlar, kamera, ağ, adımlar (`app/`) | [Kotlin](https://kotlinlang.org) 2.5, [Jetpack Compose](https://developer.android.com/compose) ve Material 3 |
+| Veritabanı | SQLite ([rusqlite](https://github.com/rusqlite/rusqlite) ile) |
+| Rust ve Kotlin bağlantısı | [jni](https://github.com/jni-rs/jni-rs), JSON için [serde](https://serde.rs) |
+| Yiyecek tanıma | [Google Gemini API](https://ai.google.dev) |
+| Adım sayma | Google Play Hizmetleri (Fitness) ve telefonun adım sensörü |
+| Derleme araçları | Gradle 9.9.4, Android Gradle Plugin 9.5.3, Android SDK 37.1, NDK 30, JDK 17 |
+
+## Kendin derle
+
+Yukarıdaki derleme araçlarını ve Rust'ı kur. `ANDROID_HOME` değişkenini SDK klasörüne ayarla, sonra:
+
+```
+rustup target add aarch64-linux-android armv7-linux-androideabi
+gradle :app:assembleLiteRelease
+```
+
+APK `app/build/outputs/apk/lite/release/` klasöründe oluşur. Kendi debug anahtarınla imzalanır, yayımlamadan önce kendi sürüm anahtarını kullan.
+
+Çekirdeğin testleri: `cd core && cargo test --lib`

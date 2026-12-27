@@ -1,0 +1,8 @@
+<resources>
+    <style name="App" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+    <color name="background">#0F1211</color>
+</resources>
