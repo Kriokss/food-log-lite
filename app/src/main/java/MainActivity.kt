@@ -221,6 +221,11 @@ private fun App() {
         healthCheck++
         if (!ok) message = Message(context.getString(R.string.health_denied))
     }
+    LaunchedEffect(Unit) {
+        Update.daily(context) { new ->
+            message = Message(context.getString(R.string.update_news, new.version), R.string.update_now) { screen = Screen.Settings; Update.download(context, new) }
+        }
+    }
     var today by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     // Keeps the exercise number current while the app is on screen, and moves on to the new day after midnight.
     LaunchedEffect(date, healthCheck) {

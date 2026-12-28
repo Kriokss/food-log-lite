@@ -7,6 +7,7 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 - The developer (Kriokss) does not collect, receive, sell or share any data about you. The app has no server of its own, no accounts, no ads and no usage tracking.
 - Your food log is kept on your phone.
 - When you ask for an AI estimate, the photo or food name goes from your phone directly to Google. Packaged products the app doesn't know are looked up at Open Food Facts.
+- About once a day the app asks GitHub if there is a new version.
 
 ## Kept on your phone
 
@@ -15,6 +16,7 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 - Your step count and burned calories
 - Your Gemini API key
 - The last photo you took with the camera, as a temporary file
+- A downloaded update, as a temporary file
 
 ## Sent to Google
 
@@ -30,6 +32,12 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 - If a packaged product in an estimate is not in the list and its values could not be read from the label, its brand and name or its barcode are looked up on the Open Food Facts website. Your photo, log and API key are not sent. The website can see your IP address.
 - Open Food Facts is a non-profit organisation in France: https://world.openfoodfacts.org/privacy
 
+## Sent to GitHub
+
+- To find updates, the app asks GitHub for its newest version about once a day when you open it, and when you open Settings. An update is downloaded from GitHub only when you tap the update button.
+- Nothing about you or your log is sent. As with any internet connection, GitHub can see your IP address.
+- GitHub is a Microsoft company: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+
 ## Steps and health data
 
 - If you allow it, steps are read from Google Play services and from the phone's step sensor. Google Play services is a Google service covered by Google's privacy policy.
@@ -43,7 +51,8 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 
 ## Permissions
 
-- Internet: AI estimates and product lookup
+- Internet: AI estimates, product lookup and updates
+- Installing apps: only to install the app's own updates. Android asks you before each one
 - Physical activity: counting steps
 - Health Connect (Food Log only): reading steps and active calories
 

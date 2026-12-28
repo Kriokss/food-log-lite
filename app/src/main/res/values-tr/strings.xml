@@ -152,8 +152,20 @@
     <string name="legal_privacy">"Gizlilik politikası"</string>
     <string name="legal_licenses">"Açık kaynak lisansları"</string>
     <string name="legal_medical">"Sayılar tahmindir, tıbbi tavsiye değildir. Alerjiler için uygulamaya güvenme."</string>
-    <string name="legal_data">"Geliştirici senden hiçbir veri toplamaz. Günlüğün telefonunda tutulur."</string>
+    <string name="legal_data">"Geliştirici senden hiçbir veri toplamaz. Günlüğün telefonunda tutulur. Uygulama günde bir kez GitHub\'a yeni sürüm olup olmadığını sorar."</string>
     <string name="legal_google">"Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google\'a gider. Google\'ın ücretsiz katmanında ürün geliştirmek için kullanılabilir ve insanlar tarafından incelenebilir. Uygulamanın tanımadığı paketli ürünler Open Food Facts\'te aranır."</string>
     <string name="legal_accept">"En az 18 yaşındayım, kullanıcı sözleşmesini kabul ediyorum ve gizlilik politikasını okudum."</string>
     <string name="close">"Kapat"</string>
+    <string name="update_title">"Güncellemeler"</string>
+    <string name="update_check">"Güncelleme ara"</string>
+    <string name="update_checking">"Yeni sürüm aranıyor..."</string>
+    <string name="update_latest">"En yeni sürümü kullanıyorsun."</string>
+    <string name="update_found">"Sürüm %1$s çıktı (%2$.1f MB)."</string>
+    <string name="update_downloading">"Sürüm %1$s indiriliyor..."</string>
+    <string name="update_ready">"Sürüm %1$s indirildi, kurulmaya hazır."</string>
+    <string name="update_failed">"GitHub\'a ulaşılamadı. İnternet bağlantını kontrol et."</string>
+    <string name="update_installed">"Yüklü sürüm: %1$s"</string>
+    <string name="update_now">"Şimdi güncelle"</string>
+    <string name="update_install">"Kur"</string>
+    <string name="update_news">"Sürüm %1$s çıktı. Güncellediğinde kayıtların kalır."</string>
 </resources>

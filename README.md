@@ -34,6 +34,7 @@ Bunların dışında tasarım, hesaplamalar ve yapay zekâ tahmini aynıdır.
 - Günlük hedefini ve kalori açığını boyuna, kilona, yaşına ve hareketine göre hesaplar.
 - Adımlarını sayar ve yaktığın kaloriye ekler. Arka planda saymak için telefonda güncel Google Play Hizmetleri gerekir.
 - 7 ve 30 günlük ilerlemeyi ve kilo grafiğini gösterir, kayıtları CSV olarak dışa aktarır.
+- Yeni sürüm çıkınca haber verir, Ayarlar'dan indirip kurabilirsin.
 - Türkçe ve İngilizce kullanılabilir.
 
 Günlük, telefondaki bir veritabanında kalır. Fotoğraflar ve yiyecek adları yalnızca tahmin istediğinde Gemini API'ye gider. Listede olmayan paketli ürünlerin adı veya barkodu Open Food Facts'te aranır. Sayılar tahmindir, tıbbi tavsiye değildir.
@@ -100,6 +101,6 @@ APK `app/build/outputs/apk/lite/release/` klasöründe oluşur. Kendi debug anah
 - [Gizlilik politikası](app/src/main/res/raw-tr/privacy.md) ([English](app/src/main/res/raw/privacy.md))
 - [Açık kaynak lisansları](app/src/main/res/raw/licenses.md)
 
-Geliştirici senden hiçbir veri toplamaz. Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google'a gider, tanınmayan paketli ürünler Open Food Facts'te aranır. Uygulama 18 yaş ve üstü içindir, tıbbi tavsiye vermez ve Google ile bağlantılı değildir.
+Geliştirici senden hiçbir veri toplamaz. Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google'a gider, tanınmayan paketli ürünler Open Food Facts'te aranır. Uygulama günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Uygulama 18 yaş ve üstü içindir, tıbbi tavsiye vermez ve Google ile bağlantılı değildir.
 
 © 2026 Kriokss. Tüm hakları saklıdır. Kişisel kullanım ücretsizdir, ayrıntılar [LICENSE](LICENSE) dosyasında.
