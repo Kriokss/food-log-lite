@@ -54,6 +54,8 @@
     <string name="eat_per_day">"Günde almak istediğin kalori"</string>
     <string name="key">"Gemini API anahtarı"</string>
     <string name="key_saved">"Gemini API anahtarı (kayıtlı, değiştirmek için yapıştır)"</string>
+    <string name="key_show">"Anahtarı göster"</string>
+    <string name="key_hide">"Anahtarı gizle"</string>
     <string name="no_key">"Önce Ayarlar\'dan Gemini API anahtarını ekle."</string>
     <string name="offline">"Gemini\'ye ulaşılamadı. İnternet bağlantını kontrol et."</string>
     <string name="percent">"%%%1$d"</string>

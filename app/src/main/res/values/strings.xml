@@ -54,6 +54,8 @@
     <string name="eat_per_day">"Calories you want to eat per day"</string>
     <string name="key">"Gemini API key"</string>
     <string name="key_saved">"Gemini API key (saved, paste to replace)"</string>
+    <string name="key_show">"Show key"</string>
+    <string name="key_hide">"Hide key"</string>
     <string name="no_key">"Add your Gemini API key in Settings first."</string>
     <string name="offline">"Couldn\'t reach Gemini. Check your internet connection."</string>
     <string name="percent">"%1$d%%"</string>

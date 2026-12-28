@@ -26,6 +26,8 @@ android {
         // Android 9 to 12, also on 32-bit phones, without Health Connect. -Pemulator adds PC emulators.
         create("lite") {
             minSdk = 28
+            versionCode = 3
+            versionName = "1.0.1"
             versionNameSuffix = "-lite"
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             if (project.hasProperty("emulator")) ndk { abiFilters += listOf("x86", "x86_64") }

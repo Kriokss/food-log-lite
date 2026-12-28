@@ -32,9 +32,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -267,11 +269,17 @@ fun SettingsScreen(goals: Goals, hasKey: Boolean, onPlan: () -> Unit, onExport: 
 @Composable
 fun KeyField(hasKey: Boolean, key: String, onKey: (String) -> Unit) {
     val links = LocalUriHandler.current
+    var shown by remember { mutableStateOf(false) }
     Text(stringResource(R.string.key_info), color = Palette.muted, fontSize = 13.sp)
     OutlinedTextField(
         key, onKey, Modifier.fillMaxWidth(), singleLine = true,
         label = { Text(stringResource(if (hasKey) R.string.key_saved else R.string.key)) },
-        visualTransformation = PasswordVisualTransformation(),
+        visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
+        trailingIcon = {
+            IconButton({ shown = !shown }) {
+                Icon(painterResource(if (shown) R.drawable.ic_hide else R.drawable.ic_show), stringResource(if (shown) R.string.key_hide else R.string.key_show))
+            }
+        },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
     )
     if (!hasKey) TextButton({ runCatching { links.openUri("https://aistudio.google.com/apikey") } }) { Text(stringResource(R.string.key_get)) }

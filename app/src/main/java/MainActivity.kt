@@ -3,7 +3,9 @@ package app.foodlog
 import android.app.DatePickerDialog
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.ImageDecoder
+import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
@@ -46,6 +48,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
+import java.io.InputStream
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.math.roundToInt
@@ -80,13 +84,35 @@ private sealed interface Screen {
 // One fixed file, so the photo survives HyperOS killing the app while the camera is open.
 private fun photoFile(c: Context) = File(c.cacheDir, "photo/photo.jpg").also { it.parentFile?.mkdirs() }
 
-/** Shrinks the photo. */
+/** Shrinks the photo and turns it upright. Not with ImageDecoder: on Android 9 it fails on some sizes ("invalid scale"). */
 private suspend fun loadPhoto(c: Context, uri: Uri): Bitmap = withContext(Dispatchers.IO) {
-    ImageDecoder.decodeBitmap(ImageDecoder.createSource(c.contentResolver, uri)) { decoder, info, _ ->
-        val scale = 1024f / maxOf(info.size.width, info.size.height)
-        if (scale < 1) decoder.setTargetSize((info.size.width * scale).roundToInt().coerceAtLeast(1), (info.size.height * scale).roundToInt().coerceAtLeast(1))
-        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+    fun <T> read(block: (InputStream) -> T): T = (c.contentResolver.openInputStream(uri) ?: throw IOException("Can't open the photo")).use(block)
+    val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    read { BitmapFactory.decodeStream(it, null, options) }
+    val longest = maxOf(options.outWidth, options.outHeight)
+    options.inJustDecodeBounds = false
+    options.inSampleSize = Integer.highestOneBit((longest / 1024).coerceAtLeast(1))
+    val photo = read { BitmapFactory.decodeStream(it, null, options) } ?: throw IOException("Can't read the photo")
+    val turn = try {
+        read { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
+    } catch (_: IOException) {
+        ExifInterface.ORIENTATION_NORMAL // some formats carry no such data
     }
+    val matrix = Matrix().apply {
+        val scale = (1024f / maxOf(photo.width, photo.height)).coerceAtMost(1f)
+        // Never thinner than one pixel
+        setScale(maxOf(scale, 1f / photo.width), maxOf(scale, 1f / photo.height))
+        when (turn) {
+            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> postScale(-1f, 1f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> postRotate(180f)
+            ExifInterface.ORIENTATION_FLIP_VERTICAL -> postScale(1f, -1f)
+            ExifInterface.ORIENTATION_TRANSPOSE -> { postRotate(90f); postScale(-1f, 1f) }
+            ExifInterface.ORIENTATION_ROTATE_90 -> postRotate(90f)
+            ExifInterface.ORIENTATION_TRANSVERSE -> { postRotate(270f); postScale(-1f, 1f) }
+            ExifInterface.ORIENTATION_ROTATE_270 -> postRotate(270f)
+        }
+    }
+    Bitmap.createBitmap(photo, 0, 0, photo.width, photo.height, matrix, true)
 }
 
 /** Base64 JPEG. Re-encoding also drops the photo's location data. */
