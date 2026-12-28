@@ -22,9 +22,10 @@ Bu, [Food Log](https://github.com/Kriokss/food-log) uygulamasının eski telefon
 | Health Connect | Var | Yok, adımlar Google Play Hizmetleri'nden ve telefonun sensöründen okunur |
 | Dil seçimi | Android'in uygulama dili ayarıyla | Uygulamanın kendi ayarıyla |
 | Fotoğraf seçme | Android'in fotoğraf seçicisi | Eski telefonlarda dosya seçici |
+| Bulanık çubuklar ve pencereler | Var | Yok |
 | APK boyutu | 6,6 MB | 8,2 MB (32 bit desteği yüzünden) |
 
-Tasarım, hesaplamalar ve yapay zekâ tahmini aynıdır.
+Bunların dışında tasarım, hesaplamalar ve yapay zekâ tahmini aynıdır.
 
 ## Neler yapıyor
 
