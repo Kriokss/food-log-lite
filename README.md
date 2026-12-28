@@ -44,6 +44,28 @@ Günlük, telefondaki bir veritabanında kalır. Fotoğraflar ve yiyecek adları
 
 Food Log ile aynı uygulama sayılır, ikisi aynı telefona birlikte kurulmaz. Telefonun sonradan Android 13 olursa Food Log'u bunun üstüne kur.
 
+## Ücretsiz Gemini API anahtarı
+
+**Neden gerekli?**
+Fotoğraf tahminini Google'ın yapay zekâsı Gemini yapar. Anahtar, isteklerin senin Google hesabınla gönderilmesini sağlar. Anahtar olmadan da yiyecekleri değerleriyle elle yazabilirsin.
+
+**Ücretli mi?**
+Hayır. Yeni hesaplar ücretsiz katmanla başlar ve kart bilgisi gerekmez. Kullanım sınırı vardır, dolarsa bir süre bekleyip yeniden dene. Google AI Studio'da faturalandırmayı (**Set up billing**) açmadığın sürece ücret alınmaz.
+
+**Nasıl alırım?**
+
+1. [Google AI Studio'nun anahtar sayfasını](https://aistudio.google.com/apikey) aç ve Google hesabınla giriş yap.
+2. İlk girişte kullanım şartlarını kabul et. Google yeni kullanıcılara bir proje ve anahtarı kendiliğinden oluşturur.
+3. Listede anahtar yoksa **Create API key** düğmesine bas.
+4. Anahtarı kopyala.
+5. Food Log Lite'ta **Ayarlar**'ı aç, anahtarı **Gemini API anahtarı** alanına yapıştır ve **Kaydet**'e bas.
+
+**Çalışmıyorsa ne yapmalıyım?**
+Yeni anahtarın etkinleşmesi bir dakika kadar sürebilir. Anahtarı başında ve sonunda eksik kalmadan kopyaladığından emin ol.
+
+**Bilmem gereken bir şey var mı?**
+Anahtarını kimseyle paylaşma. Google, Gemini API için 18 yaş şartı koyar ve ücretsiz katmanda gönderilen fotoğraf ve yazıları ürünlerini geliştirmek için kullanabilir. Ayrıntılar [kullanım şartlarında](https://ai.google.dev/gemini-api/terms).
+
 ## Kullanılanlar
 
 | Bölüm | Kullanılan |
