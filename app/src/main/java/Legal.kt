@@ -28,7 +28,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
 /** Raise after an important change to the texts, so the app asks again. */
-private const val TERMS_VERSION = 1
+private const val TERMS_VERSION = 2
 
 private enum class LegalText(val title: Int, val file: Int) {
     TERMS(R.string.legal_terms, R.raw.terms),

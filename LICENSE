@@ -13,6 +13,8 @@ yeniden yayımlayamaz veya kendi çalışman gibi sunamazsın. GitHub'ın Hizmet
 
 Üçüncü taraf açık kaynak parçalar kendi lisanslarına bağlıdır:
 app/src/main/res/raw/licenses.md
+Ürün listesi (app/src/main/assets/products.tsv) Open Food Facts verisidir ve
+Open Database License (ODbL) 1.0 ile sunulur.
 
 Yazılım, açık ya da örtülü hiçbir garanti verilmeden olduğu gibi sunulur.
 Yasaların izin verdiği ölçüde, telif hakkı sahibi yazılımdan veya kullanımından
@@ -29,6 +31,8 @@ Service (viewing and forking within GitHub) are not affected.
 
 Third-party open-source parts are covered by their own licences:
 app/src/main/res/raw/licenses.md
+The product list (app/src/main/assets/products.tsv) is Open Food Facts data and is
+offered under the Open Database License (ODbL) 1.0.
 
 The software is provided as is, without warranty of any kind, express or
 implied. As far as the law allows, the copyright holder is not liable for damage

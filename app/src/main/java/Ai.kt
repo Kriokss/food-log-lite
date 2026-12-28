@@ -2,23 +2,27 @@ package app.foodlog
 
 import android.content.Context
 import android.util.Log
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
+import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.concurrent.thread
 
 /** Sends requests to the Gemini API. Rust builds them and reads the replies. */
 object Ai {
     /** Wait before starting the 2nd (also fast) and the 3rd (slow) model alongside the others. */
-    private val HEAD_START_MS = listOf(1_000L, 4_000L)
+    private val HEAD_START_MS = listOf(8_000L, 8_000L)
     private const val OFFLINE = 0
+    private const val LOOKUP_MS = 6_000L
 
     private data class Reply(val status: Int, val body: String)
 
@@ -43,7 +47,40 @@ object Ai {
         val key = prefs(c).getString("gemini_key", null) ?: error(c.getString(R.string.no_key))
         val reply = race(request, key)
         if (reply.status == OFFLINE) error(c.getString(R.string.offline))
-        return Core.readReply(reply.status, reply.body)
+        return withContext(Dispatchers.IO) {
+            if (!productsLoaded) {
+                Core.loadProducts(c.assets.open("products.tsv").bufferedReader().use { it.readText() })
+                productsLoaded = true
+            }
+            val result = Core.readReply(reply.status, reply.body)
+            if (result.lookups.isEmpty()) result
+            else Core.readReply(reply.status, reply.body, lookUp(result.lookups))
+        }
+    }
+
+    @Volatile private var productsLoaded = false
+
+    /** Asks Open Food Facts about brands the app doesn't know. Its website is often busy, so this never holds up the result for long. */
+    private suspend fun lookUp(lookups: List<Lookup>): Collection<Pair<Int, String>> {
+        val found = ConcurrentLinkedQueue<Pair<Int, String>>()
+        withTimeoutOrNull(LOOKUP_MS) {
+            // The website allows 10 searches a minute.
+            lookups.take(8).forEach { launch { get(it.url)?.let { page -> found.add(it.item to page) } } }
+        }
+        return found
+    }
+
+    private suspend fun get(url: String): String? = suspendCancellableCoroutine { cont ->
+        val http = URL(url).openConnection() as HttpURLConnection
+        cont.invokeOnCancellation { thread { http.disconnect() } }
+        thread {
+            cont.resumeWith(Result.success(runCatching {
+                http.connectTimeout = LOOKUP_MS.toInt()
+                http.readTimeout = LOOKUP_MS.toInt()
+                http.setRequestProperty("User-Agent", "FoodLog/1.0 (Android)")
+                if (http.responseCode == 200) http.inputStream.use { it.readBytes().decodeToString() } else null
+            }.getOrNull()))
+        }
     }
 
     /** Starts the fastest model, adds the others when it is slow or fails, and takes the first answer. */
@@ -93,7 +130,7 @@ object Ai {
             cont.resumeWith(runCatching {
                 http.requestMethod = "POST"
                 http.connectTimeout = 10_000
-                http.readTimeout = 30_000
+                http.readTimeout = 60_000
                 http.doOutput = true
                 http.setRequestProperty("Content-Type", "application/json")
                 http.setRequestProperty("x-goog-api-key", key)

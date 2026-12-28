@@ -212,6 +212,7 @@ fun ReviewScreen(result: AiResult, photo: Bitmap?, meal: Int, onMeal: (Int) -> U
                 Card {
                     Text(stringResource(R.string.tap_to_fix), color = Palette.muted, fontSize = 13.sp)
                     if (result.skipped.isNotEmpty()) Text(stringResource(R.string.skipped, result.skipped.joinToString()), color = Palette.over)
+                    result.notes.forEach { Text(it, color = Palette.muted, fontSize = 13.sp) }
                     if (result.cutOff) Text(stringResource(R.string.cut_off), color = Palette.over)
                     Column { foods.forEachIndexed { i, f -> FoodRow(f) { onEdit(i) } } }
                 }
@@ -310,7 +311,7 @@ fun AskingScreen(photo: Bitmap?, onCancel: () -> Unit) {
             contentScale = ContentScale.Fit,
         ) else CircularProgressIndicator()
         // The app really does start more models after a few seconds.
-        Crossfade(if (seconds < 5) R.string.asking else if (seconds < 12) R.string.asking_slow else R.string.asking_long, label = "status") {
+        Crossfade(if (seconds < 9) R.string.asking else if (seconds < 20) R.string.asking_slow else R.string.asking_long, label = "status") {
             Text(stringResource(it), Modifier.fillMaxWidth(), fontSize = 18.sp, textAlign = TextAlign.Center)
         }
         TextButton(onCancel) { Text(stringResource(R.string.cancel)) }

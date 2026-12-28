@@ -19,6 +19,8 @@ Uygulamayı kullanmak için en az 18 yaşında olmalısın.
 
 Yapay zekâ yiyecekleri yanlış tanıyabilir, bir malzemeyi atlayabilir ve miktarı yanlış hesaplayabilir. Alerjen, içerik veya gıda güvenliği kontrolü için uygulamaya güvenme.
 
+Paketli ürünlerin değerleri gönüllülerin hazırladığı Open Food Facts veritabanından gelebilir. Bu değerler yanlış veya eski olabilir, doğru olan paketin üzerindeki etikettir.
+
 ## 4. Gemini ve API anahtarın
 
 - Yapay zekâ tahmini Google'ın Gemini API hizmetiyle ve senin anahtarınla çalışır. Anahtarını almak, korumak ve Google'ın şartlarına uymak senin sorumluluğundadır.

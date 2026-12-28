@@ -1,6 +1,7 @@
 //! JNI entry points. Everything goes through one JSON-in / JSON-out call.
 mod ai;
 mod plan;
+mod products;
 mod store;
 
 use std::sync::Mutex;
@@ -80,7 +81,8 @@ enum Cmd {
     SetSynced { date: String, active: Option<f64>, steps: Option<f64> },
     PhotoRequest { jpeg: String },
     TextRequest { name: String, grams: Option<f64> },
-    ReadReply { status: u16, body: String },
+    ReadReply { status: u16, body: String, found: Option<Vec<ai::Found>> },
+    LoadProducts { tsv: String },
     Scale { food: Food, grams: f64 },
     Portion { food: Food, times: f64 },
     Plan { profile: Profile, kg: f64, year: i64 },
@@ -108,7 +110,11 @@ fn run(input: &str) -> Result<Value, String> {
         }
         Cmd::PhotoRequest { jpeg } => return Ok(json!(ai::photo_request(&jpeg))),
         Cmd::TextRequest { name, grams } => return Ok(json!(ai::text_request(&name, grams))),
-        Cmd::ReadReply { status, body } => return Ok(json!(ai::read_reply(status, &body)?)),
+        Cmd::ReadReply { status, body, found } => return Ok(json!(ai::read_reply(status, &body, found.as_deref())?)),
+        Cmd::LoadProducts { tsv } => {
+            products::load(&tsv);
+            return Ok(Value::Null);
+        }
         Cmd::Scale { food, grams } => return Ok(json!(food.scaled(grams))),
         Cmd::Portion { food, times } => return Ok(json!(food.times(times))),
         Cmd::Plan { profile, kg, year } => return Ok(json!(plan::plan(&profile, kg, year)?)),

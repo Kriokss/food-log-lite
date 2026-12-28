@@ -19,6 +19,8 @@ You must be at least 18 years old to use the app.
 
 The AI can mistake foods, miss an ingredient or get the amount wrong. Never rely on the app to check for allergens, ingredients or food safety.
 
+Values of packaged products can come from Open Food Facts, a database made by volunteers. They can be wrong or out of date. The label on the package is what counts.
+
 ## 4. Gemini and your API key
 
 - AI estimates use Google's Gemini API with your own key. Getting the key, keeping it safe and following Google's terms is your responsibility.

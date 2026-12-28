@@ -24,6 +24,14 @@ Food Log and Food Log Lite use the open-source software below. Thank you to ever
 - SQLite: public domain
 - Google Play services libraries: Android Software Development Kit License, https://developer.android.com/studio/terms.html
 
+## Product data
+
+The product list in the app (app/src/main/assets/products.tsv) contains information from Open Food Facts, https://world.openfoodfacts.org, which is made available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+
+Individual contents are available under the Database Contents License: https://opendatacommons.org/licenses/dbcl/1-0/
+
+The list was made from the export of 28 December 2026. It keeps products sold in Turkey and the most scanned products worldwide, if they have a name and complete, believable nutrition values. The list itself is offered under the same ODbL.
+
 ## Text of the Apache License 2.0
 
 ```

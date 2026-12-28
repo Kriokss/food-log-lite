@@ -6,7 +6,7 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 
 - The developer (Kriokss) does not collect, receive, sell or share any data about you. The app has no server of its own, no accounts, no ads and no usage tracking.
 - Your food log is kept on your phone.
-- When you ask for an AI estimate, the photo or food name goes from your phone directly to Google.
+- When you ask for an AI estimate, the photo or food name goes from your phone directly to Google. Packaged products the app doesn't know are looked up at Open Food Facts.
 
 ## Kept on your phone
 
@@ -24,6 +24,12 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 - Gemini API terms: https://ai.google.dev/gemini-api/terms
 - Google privacy policy: https://policies.google.com/privacy
 
+## Sent to Open Food Facts
+
+- The app contains a list of products from Open Food Facts. Searching this list happens on your phone and sends nothing.
+- If a packaged product in an estimate is not in the list and its values could not be read from the label, its brand and name or its barcode are looked up on the Open Food Facts website. Your photo, log and API key are not sent. The website can see your IP address.
+- Open Food Facts is a non-profit organisation in France: https://world.openfoodfacts.org/privacy
+
 ## Steps and health data
 
 - If you allow it, steps are read from Google Play services and from the phone's step sensor. Google Play services is a Google service covered by Google's privacy policy.
@@ -37,7 +43,7 @@ Applies to Food Log and Food Log Lite. Last updated: 28 December 2026
 
 ## Permissions
 
-- Internet: AI estimates
+- Internet: AI estimates and product lookup
 - Physical activity: counting steps
 - Health Connect (Food Log only): reading steps and active calories
 

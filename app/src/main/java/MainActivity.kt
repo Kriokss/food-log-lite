@@ -91,7 +91,7 @@ private suspend fun loadPhoto(c: Context, uri: Uri): Bitmap = withContext(Dispat
     read { BitmapFactory.decodeStream(it, null, options) }
     val longest = maxOf(options.outWidth, options.outHeight)
     options.inJustDecodeBounds = false
-    options.inSampleSize = Integer.highestOneBit((longest / 1024).coerceAtLeast(1))
+    options.inSampleSize = Integer.highestOneBit((longest / 1600).coerceAtLeast(1))
     val photo = read { BitmapFactory.decodeStream(it, null, options) } ?: throw IOException("Can't read the photo")
     val turn = try {
         read { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
@@ -99,7 +99,7 @@ private suspend fun loadPhoto(c: Context, uri: Uri): Bitmap = withContext(Dispat
         ExifInterface.ORIENTATION_NORMAL // some formats carry no such data
     }
     val matrix = Matrix().apply {
-        val scale = (1024f / maxOf(photo.width, photo.height)).coerceAtMost(1f)
+        val scale = (1600f / maxOf(photo.width, photo.height)).coerceAtMost(1f)
         // Never thinner than one pixel
         setScale(maxOf(scale, 1f / photo.width), maxOf(scale, 1f / photo.height))
         when (turn) {

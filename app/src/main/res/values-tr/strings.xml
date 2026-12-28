@@ -153,7 +153,7 @@
     <string name="legal_licenses">"Açık kaynak lisansları"</string>
     <string name="legal_medical">"Sayılar tahmindir, tıbbi tavsiye değildir. Alerjiler için uygulamaya güvenme."</string>
     <string name="legal_data">"Geliştirici senden hiçbir veri toplamaz. Günlüğün telefonunda tutulur."</string>
-    <string name="legal_google">"Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google\'a gider. Google\'ın ücretsiz katmanında ürün geliştirmek için kullanılabilir ve insanlar tarafından incelenebilir."</string>
+    <string name="legal_google">"Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google\'a gider. Google\'ın ücretsiz katmanında ürün geliştirmek için kullanılabilir ve insanlar tarafından incelenebilir. Uygulamanın tanımadığı paketli ürünler Open Food Facts\'te aranır."</string>
     <string name="legal_accept">"En az 18 yaşındayım, kullanıcı sözleşmesini kabul ediyorum ve gizlilik politikasını okudum."</string>
     <string name="close">"Kapat"</string>
 </resources>

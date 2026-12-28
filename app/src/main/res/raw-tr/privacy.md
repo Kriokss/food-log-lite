@@ -6,7 +6,7 @@ Food Log ve Food Log Lite için geçerlidir. Son güncelleme: 28 Aralık 2026
 
 - Geliştirici (Kriokss) senden hiçbir veri toplamaz, almaz, satmaz ve paylaşmaz. Uygulamanın kendi sunucusu, hesabı, reklamı ve kullanım takibi yoktur.
 - Günlüğün telefonunda tutulur.
-- Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı doğrudan telefonundan Google'a gider.
+- Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı doğrudan telefonundan Google'a gider. Uygulamanın tanımadığı paketli ürünler Open Food Facts'te aranır.
 
 ## Telefonunda tutulanlar
 
@@ -24,6 +24,12 @@ Food Log ve Food Log Lite için geçerlidir. Son güncelleme: 28 Aralık 2026
 - Gemini API şartları: https://ai.google.dev/gemini-api/terms
 - Google gizlilik politikası: https://policies.google.com/privacy
 
+## Open Food Facts'e gidenler
+
+- Uygulamanın içinde Open Food Facts'ten alınmış bir ürün listesi vardır. Bu listede arama telefonunda yapılır, hiçbir yere veri gitmez.
+- Tahmindeki paketli ürün listede yoksa ve değerleri etiketten okunamadıysa ürünün markası ve adı ya da barkodu Open Food Facts sitesinde aranır. Fotoğrafın, günlüğün ve API anahtarın gönderilmez. Site IP adresini görebilir.
+- Open Food Facts, Fransa'da kâr amacı gütmeyen bir kuruluştur: https://world.openfoodfacts.org/privacy
+
 ## Adımlar ve sağlık verileri
 
 - Adımlar, izin verirsen Google Play Hizmetleri'nden ve telefonun adım sensöründen okunur. Google Play Hizmetleri Google'ın hizmetidir ve Google'ın gizlilik politikasına bağlıdır.
@@ -37,7 +43,7 @@ Food Log ve Food Log Lite için geçerlidir. Son güncelleme: 28 Aralık 2026
 
 ## İzinler
 
-- İnternet: yapay zekâ tahmini
+- İnternet: yapay zekâ tahmini ve ürün arama
 - Fiziksel aktivite: adım sayma
 - Health Connect (yalnızca Food Log): adım ve aktif kalori okuma
 

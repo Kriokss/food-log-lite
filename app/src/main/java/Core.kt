@@ -8,7 +8,9 @@ data class Food(
     val name: String, val grams: Double?, val kcal: Double,
     val protein: Double, val carbs: Double, val fat: Double,
 )
-data class AiResult(val items: List<Food>, val skipped: List<String>, val cutOff: Boolean)
+data class AiResult(val items: List<Food>, val skipped: List<String>, val cutOff: Boolean, val notes: List<String>, val lookups: List<Lookup>)
+/** A packaged food the built-in table doesn't have. */
+data class Lookup(val item: Int, val url: String)
 data class AiRequest(val urls: List<String>, val body: String)
 data class Entry(val id: Long, val meal: Int, val food: Food)
 data class Meal(val kcal: Double, val target: Double?, val entries: List<Entry>)
@@ -61,6 +63,8 @@ object Core {
     fun setGoals(g: Goals) {
         send("set_goals", "goals" to JSONObject().put("maintenance", g.maintenance ?: JSONObject.NULL).put("target", g.target ?: JSONObject.NULL))
     }
+    /** The packaged foods the app knows by itself. */
+    fun loadProducts(tsv: String) { send("load_products", "tsv" to tsv) }
     fun photoRequest(jpegBase64: String) = (send("photo_request", "jpeg" to jpegBase64) as JSONObject).request()
     fun textRequest(name: String, grams: Double?) = (send("text_request", "name" to name, "grams" to grams) as JSONObject).request()
     private fun JSONObject.request() = AiRequest(getJSONArray("urls").let { a -> List(a.length()) { a.getString(it) } }, getString("body"))
@@ -94,12 +98,16 @@ object Core {
     }
     private fun Profile.json() = JSONObject().put("male", male).put("birth_year", birthYear).put("height", height).put("activity", activity).put("goal", goal)
 
-    fun readReply(status: Int, body: String): AiResult {
-        val r = send("read_reply", "status" to status, "body" to body) as JSONObject
+    /** [found]: the web pages of an earlier result's lookups, by item. */
+    fun readReply(status: Int, body: String, found: Collection<Pair<Int, String>>? = null): AiResult {
+        val pages = found?.let { JSONArray(it.map { (item, page) -> JSONObject().put("item", item).put("body", page) }) }
+        val r = send("read_reply", "status" to status, "body" to body, "found" to pages) as JSONObject
         return AiResult(
             r.getJSONArray("items").objects().map { it.food() },
             r.getJSONArray("skipped").let { a -> List(a.length()) { a.getString(it) } },
             r.getBoolean("cut_off"),
+            r.getJSONArray("notes").let { a -> List(a.length()) { a.getString(it) } },
+            r.getJSONArray("lookups").objects().map { Lookup(it.getInt("item"), it.getString("url")) },
         )
     }
 
