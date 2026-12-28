@@ -64,7 +64,7 @@ Hayır. Yeni hesaplar ücretsiz katmanla başlar ve kart bilgisi gerekmez. Kulla
 Yeni anahtarın etkinleşmesi bir dakika kadar sürebilir. Anahtarı başında ve sonunda eksik kalmadan kopyaladığından emin ol.
 
 **Bilmem gereken bir şey var mı?**
-Anahtarını kimseyle paylaşma. Google, Gemini API için 18 yaş şartı koyar ve ücretsiz katmanda gönderilen fotoğraf ve yazıları ürünlerini geliştirmek için kullanabilir. Ayrıntılar [kullanım şartlarında](https://ai.google.dev/gemini-api/terms).
+Anahtarını kimseyle paylaşma. Google, Gemini API için 18 yaş şartı koyar. Ücretsiz katmanda gönderilen fotoğraf ve yazıları ürünlerini geliştirmek için kullanabilir ve insanlara inceletebilir. Avrupa Ekonomik Alanı, İsviçre ve Birleşik Krallık'ta yalnızca faturalandırması açık (ücretli) bir projenin anahtarını kullan. Ayrıntılar [kullanım şartlarında](https://ai.google.dev/gemini-api/terms).
 
 ## Kullanılanlar
 
@@ -90,3 +90,13 @@ gradle :app:assembleLiteRelease
 APK `app/build/outputs/apk/lite/release/` klasöründe oluşur. Kendi debug anahtarınla imzalanır, yayımlamadan önce kendi sürüm anahtarını kullan.
 
 Çekirdeğin testleri: `cd core && cargo test --lib`
+
+## Yasal
+
+- [Kullanıcı sözleşmesi](app/src/main/res/raw-tr/terms.md) ([English](app/src/main/res/raw/terms.md))
+- [Gizlilik politikası](app/src/main/res/raw-tr/privacy.md) ([English](app/src/main/res/raw/privacy.md))
+- [Açık kaynak lisansları](app/src/main/res/raw/licenses.md)
+
+Geliştirici senden hiçbir veri toplamaz. Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google'a gider. Uygulama 18 yaş ve üstü içindir, tıbbi tavsiye vermez ve Google ile bağlantılı değildir.
+
+© 2026 Kriokss. Tüm hakları saklıdır. Kişisel kullanım ücretsizdir, ayrıntılar [LICENSE](LICENSE) dosyasında.

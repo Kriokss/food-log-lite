@@ -146,4 +146,14 @@
     <plurals name="days"><item quantity="one">%1$d day</item><item quantity="other">%1$d days</item></plurals>
     <string name="weight_last">"Last: %1$s kg"</string>
     <string name="photo">"Your photo, tap to show all of it"</string>
+    <string name="legal">"Legal"</string>
+    <string name="legal_title">"Before you start"</string>
+    <string name="legal_terms">"User agreement"</string>
+    <string name="legal_privacy">"Privacy policy"</string>
+    <string name="legal_licenses">"Open-source licences"</string>
+    <string name="legal_medical">"The numbers are estimates, not medical advice. Never rely on the app for allergies."</string>
+    <string name="legal_data">"The developer collects no data about you. Your food log is kept on your phone."</string>
+    <string name="legal_google">"When you ask for an AI estimate, the photo or food name goes to Google with your own key. On Google\'s free tier it may be used to improve Google\'s products and read by reviewers."</string>
+    <string name="legal_accept">"I am at least 18, I accept the user agreement and I have read the privacy policy."</string>
+    <string name="close">"Close"</string>
 </resources>

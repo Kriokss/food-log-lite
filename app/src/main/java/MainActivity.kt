@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
         val clear = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(clear, clear)
         Core.open(this)
-        setContent { AppTheme { Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) { App() } } } }
+        setContent { AppTheme { Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) { AgreementGate { App() } } } } }
     }
 }
 

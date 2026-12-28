@@ -146,4 +146,14 @@
     <plurals name="days"><item quantity="one">%1$d gün</item><item quantity="other">%1$d gün</item></plurals>
     <string name="weight_last">"Son: %1$s kg"</string>
     <string name="photo">"Fotoğrafın, tamamını görmek için dokun"</string>
+    <string name="legal">"Yasal"</string>
+    <string name="legal_title">"Başlamadan önce"</string>
+    <string name="legal_terms">"Kullanıcı sözleşmesi"</string>
+    <string name="legal_privacy">"Gizlilik politikası"</string>
+    <string name="legal_licenses">"Açık kaynak lisansları"</string>
+    <string name="legal_medical">"Sayılar tahmindir, tıbbi tavsiye değildir. Alerjiler için uygulamaya güvenme."</string>
+    <string name="legal_data">"Geliştirici senden hiçbir veri toplamaz. Günlüğün telefonunda tutulur."</string>
+    <string name="legal_google">"Yapay zekâ tahmini istediğinde fotoğraf veya yiyecek adı senin anahtarınla Google\'a gider. Google\'ın ücretsiz katmanında ürün geliştirmek için kullanılabilir ve insanlar tarafından incelenebilir."</string>
+    <string name="legal_accept">"En az 18 yaşındayım, kullanıcı sözleşmesini kabul ediyorum ve gizlilik politikasını okudum."</string>
+    <string name="close">"Kapat"</string>
 </resources>

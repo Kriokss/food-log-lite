@@ -1,0 +1,35 @@
+Food Log / Food Log Lite
+© 2026 Kriokss. Tüm hakları saklıdır. / All rights reserved.
+
+TÜRKÇE
+
+Bu depodaki kodu, simgeyi, metinleri ve görselleri inceleyebilir; uygulamayı
+kişisel ve ticari olmayan kullanım için ücretsiz indirebilir, kendin derleyebilir
+ve kullanabilirsin.
+
+Yazılı izin olmadan bunları satamaz, değiştirilmiş ya da değiştirilmemiş hâlini
+yeniden yayımlayamaz veya kendi çalışman gibi sunamazsın. GitHub'ın Hizmet
+Şartları'nın verdiği haklar (GitHub içinde görüntüleme ve çatallama) saklıdır.
+
+Üçüncü taraf açık kaynak parçalar kendi lisanslarına bağlıdır:
+app/src/main/res/raw/licenses.md
+
+Yazılım, açık ya da örtülü hiçbir garanti verilmeden olduğu gibi sunulur.
+Yasaların izin verdiği ölçüde, telif hakkı sahibi yazılımdan veya kullanımından
+doğan zararlardan sorumlu değildir.
+
+ENGLISH
+
+You may read the code, icon, texts and images in this repository, and you may
+download, build and use the app free of charge for personal, non-commercial use.
+
+Without written permission you may not sell them, republish them with or without
+changes, or present them as your own work. Rights granted by GitHub's Terms of
+Service (viewing and forking within GitHub) are not affected.
+
+Third-party open-source parts are covered by their own licences:
+app/src/main/res/raw/licenses.md
+
+The software is provided as is, without warranty of any kind, express or
+implied. As far as the law allows, the copyright holder is not liable for damage
+arising from the software or its use.

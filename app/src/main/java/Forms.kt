@@ -255,6 +255,7 @@ fun SettingsScreen(goals: Goals, hasKey: Boolean, onPlan: () -> Unit, onExport: 
             Text(stringResource(R.string.export_info), color = Palette.muted, fontSize = 13.sp)
             FilledTonalButton(onExport, Modifier.fillMaxWidth()) { Text(stringResource(R.string.export)) }
         }
+        LegalCard()
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 { onSave(Goals(parse(maintenance), parse(target)), key) },
